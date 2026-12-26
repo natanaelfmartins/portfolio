@@ -867,6 +867,43 @@
       border-radius: 10px;
     }
 
+    .footer-email-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .copy-email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--divider);
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-email-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .copy-email-btn.is-copied {
+      background: var(--badge-after-bg);
+      border-color: var(--accent-border);
+      color: var(--badge-after-text);
+    }
+
     /* Acessibilidade: redução de movimento */
     @media (prefers-reduced-motion: reduce) {
       html {
@@ -1306,7 +1343,11 @@
   <footer id="contato" class="container reveal">
     <div class="footer-inner">
       <div class="footer-text">
-        <strong>Natanael Flores Martins</strong> • Portfólio de Projetos &amp; Automações
+        <div><strong>Natanael Flores Martins</strong> • Portfólio de Projetos &amp; Automações</div>
+        <div class="footer-email-row">
+          <span>natanaelfmartins2003@gmail.com</span>
+          <button id="copyEmailBtn" class="copy-email-btn" type="button" aria-label="Copiar endereço de e-mail">Copiar</button>
+        </div>
       </div>
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/natanael-f-martins-b8aa31272/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
@@ -1565,6 +1606,48 @@
 
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+
+      // 6. Copiar e-mail com um clique no rodapé
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      if (copyEmailBtn) {
+        const EMAIL = 'natanaelfmartins2003@gmail.com';
+        let copyTimer = null;
+        copyEmailBtn.addEventListener('click', function () {
+          function showCopied() {
+            copyEmailBtn.textContent = 'Copiado ✓';
+            copyEmailBtn.classList.add('is-copied');
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              copyEmailBtn.textContent = 'Copiar';
+              copyEmailBtn.classList.remove('is-copied');
+            }, 2200);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).then(showCopied).catch(function () {
+              const ta = document.createElement('textarea');
+              ta.value = EMAIL;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (e) {}
+              document.body.removeChild(ta);
+              showCopied();
+            });
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = EMAIL;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            showCopied();
+          }
+        });
+      }
     })();
   </script>
 </body>
