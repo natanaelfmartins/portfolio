@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natanael Flores Martins | Automação &amp; Sistemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #f5f8fb;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0f766e;
+      --accent-bright: #10b981;
+      --accent-soft: rgba(15, 118, 110, 0.10);
+      --accent-border: rgba(15, 118, 110, 0.24);
+      --accent-hover: #115e59;
+
+      /* Editorial dividers & subtle surfaces */
+      --divider: rgba(15, 23, 42, 0.10);
+      --surface-subtle: rgba(15, 23, 42, 0.04);
+
+      /* Floating glass navbar (mais transparente + desfoque) */
+      --glass-nav: rgba(255, 255, 255, 0.34);
+      --glass-nav-border: rgba(255, 255, 255, 0.65);
+      --glass-nav-outer: rgba(15, 23, 42, 0.08);
+      --glass-nav-shadow: 0 10px 28px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+      --glass-btn: rgba(255, 255, 255, 0.45);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-outer: rgba(15, 23, 42, 0.08);
+
+      /* Glass SVG Icon tokens (Light) */
+      --icon-fill-1: rgba(255, 255, 255, 0.72);
+      --icon-fill-2: rgba(15, 118, 110, 0.16);
+      --icon-stroke: rgba(15, 118, 110, 0.65);
+      --icon-highlight: rgba(255, 255, 255, 0.92);
+      --icon-shadow: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.12));
+
+      /* Ambient orbs (bem sutis no fundo) */
+      --orb-1: rgba(20, 184, 166, 0.12);
+      --orb-2: rgba(59, 130, 246, 0.10);
+      --orb-3: rgba(99, 102, 241, 0.08);
+
+      --badge-before-bg: rgba(239, 68, 68, 0.09);
+      --badge-before-text: #b91c1c;
+      --badge-after-bg: rgba(16, 185, 129, 0.11);
+      --badge-after-text: #047857;
+
+      /* Segmentação visual: Problema / Solução / Impacto */
+      --story-body-text: #334155;
+      --col-problem-text: #b91c1c;
+      --col-problem-line: rgba(220, 38, 38, 0.38);
+      --col-solution-text: #047857;
+      --col-solution-line: rgba(16, 185, 129, 0.42);
+      --col-impact-text: #0891b2;
+      --col-impact-line: rgba(6, 182, 212, 0.45);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #080d17;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-bright: #34d399;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-border: rgba(45, 212, 191, 0.28);
+      --accent-hover: #5eead4;
+
+      --divider: rgba(255, 255, 255, 0.10);
+      --surface-subtle: rgba(255, 255, 255, 0.05);
+
+      --glass-nav: rgba(15, 23, 42, 0.36);
+      --glass-nav-border: rgba(255, 255, 255, 0.14);
+      --glass-nav-outer: rgba(255, 255, 255, 0.05);
+      --glass-nav-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+
+      --glass-btn: rgba(15, 23, 42, 0.45);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-outer: rgba(255, 255, 255, 0.05);
+
+      /* Glass SVG Icon tokens (Dark) */
+      --icon-fill-1: rgba(255, 255, 255, 0.14);
+      --icon-fill-2: rgba(45, 212, 191, 0.18);
+      --icon-stroke: rgba(45, 212, 191, 0.72);
+      --icon-highlight: rgba(255, 255, 255, 0.35);
+      --icon-shadow: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.48));
+
+      --orb-1: rgba(20, 184, 166, 0.12);
+      --orb-2: rgba(37, 99, 235, 0.12);
+      --orb-3: rgba(124, 58, 237, 0.10);
+
+      --badge-before-bg: rgba(248, 113, 113, 0.13);
+      --badge-before-text: #fca5a5;
+      --badge-after-bg: rgba(52, 211, 153, 0.13);
+      --badge-after-text: #6ee7b7;
+
+      /* Segmentação visual: Problema / Solução / Impacto (Dark) */
+      --story-body-text: #e2e8f0;
+      --col-problem-text: #f87171;
+      --col-problem-line: rgba(248, 113, 113, 0.42);
+      --col-solution-text: #34d399;
+      --col-solution-line: rgba(52, 211, 153, 0.42);
+      --col-impact-text: #22d3ee;
+      --col-impact-line: rgba(34, 211, 238, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 100%;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Acessibilidade: foco visível para teclado */
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 300;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: top 0.2s ease;
+    }
+
+    [data-theme="dark"] .skip-link {
+      color: #062825;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* Barra de progresso de leitura no topo */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+      z-index: 250;
+      transition: width 0.08s linear;
+    }
+
+    /* Fundo dinâmico com parallax suave */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      will-change: transform;
+      transition: background 0.4s ease;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -160px;
+      left: -120px;
+      background: var(--orb-1);
+    }
+
+    .orb-2 {
+      width: 560px;
+      height: 560px;
+      top: 38%;
+      right: -180px;
+      background: var(--orb-2);
+    }
+
+    .orb-3 {
+      width: 480px;
+      height: 480px;
+      bottom: -140px;
+      left: 18%;
+      background: var(--orb-3);
+    }
+
+    /* Container amplo */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+
+    /* Navbar flutuante compacta, centralizada e mais transparente */
+    .navbar-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      margin-top: 16px;
+    }
+
+    .navbar {
+      width: fit-content;
+      max-width: 100%;
+      padding: 8px 14px 8px 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background: var(--glass-nav);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-nav-border);
+      outline: 1px solid var(--glass-nav-outer);
+      box-shadow: var(--glass-nav-shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 4px 2px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--divider);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .font-controls {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      border: 1px solid var(--divider);
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .font-btn {
+      padding: 6px 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .font-btn + .font-btn {
+      border-left: 1px solid var(--divider);
+    }
+
+    .font-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+    }
+
+    .font-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--divider);
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent-soft);
+    }
+
+    .theme-toggle svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Hero Centralizado + Graph View 2D Flat (estilo Obsidian) + Ícones de Vidro Soltos */
+    .hero-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 84px 0 48px;
+      margin-top: -16px;
+    }
+
+    #heroGraph {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 100%);
+    }
+
+    .hero-stage {
+      position: relative;
+      z-index: 2;
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 0 56px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5.2vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+
+    .hero-role {
+      font-size: clamp(1.04rem, 1.6vw, 1.18rem);
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin-bottom: 32px;
+      line-height: 1.65;
+    }
+
+    .hero-role strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.24);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #062825;
+      box-shadow: 0 8px 22px rgba(45, 212, 191, 0.20);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--glass-btn);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--glass-outer);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    /* Ícones feitos em vidro flutuando diretamente no espaço (SEM card) */
+    .floating-icons {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .glass-object {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      opacity: 0.78;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: var(--icon-shadow);
+      will-change: transform;
+      animation: floatSpace var(--dur, 8s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .glass-object.sm {
+      width: 36px;
+      height: 36px;
+      opacity: 0.7;
+    }
+
+    .glass-object svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Posicionamento mais espalhado nas bordas, integrados ao grafo */
+    .fi-1 { top: 2%;   left: 2%;   --dur: 7.5s; --delay: 0s;   --rot: -7deg; }
+    .fi-2 { top: 46%;  left: -1%;  --dur: 9.0s; --delay: -2s;  --rot: 6deg;  }
+    .fi-3 { bottom: 2%; left: 6%;  --dur: 8.2s; --delay: -4s;  --rot: -5deg; }
+    .fi-4 { top: 4%;   right: 3%;  --dur: 8.4s; --delay: -1s;  --rot: 8deg;  }
+    .fi-5 { top: 48%;  right: -1%; --dur: 7.2s; --delay: -3s;  --rot: -6deg; }
+    .fi-6 { bottom: 2%; right: 6%; --dur: 9.2s; --delay: -5s;  --rot: 5deg;  }
+
+    @keyframes floatSpace {
+      0%, 100% {
+        transform: translate3d(0, 0px, 0) rotate(var(--rot, 0deg));
+      }
+      50% {
+        transform: translate3d(0, -16px, 0) rotate(calc(var(--rot, 0deg) * -0.45));
+      }
+    }
+
+    /* Métricas editoriais */
+    .metrics-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      padding: 36px 0;
+      margin-top: 24px;
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .metric-item {
+      text-align: center;
+    }
+
+    .metric-value {
+      font-size: clamp(1.85rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .metric-label {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* Seções */
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-header {
+      margin-bottom: 52px;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      margin-top: 10px;
+      max-width: 680px;
+      font-size: 1.02rem;
+    }
+
+    /* Scrollytelling: Projetos sem bordas com animação nítida no scroll */
+    .projects-editorial {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-story {
+      position: relative;
+      padding: 58px 0 58px 28px;
+      border-top: 1px solid var(--divider);
+      opacity: 0;
+      transform: translateY(52px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-story::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 58px;
+      bottom: 58px;
+      width: 3px;
+      border-radius: 999px;
+      background: var(--divider);
+      transform-origin: top;
+      transition: background-color 0.45s ease, transform 0.6s ease;
+    }
+
+    .project-story:last-child {
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .project-story.is-revealed {
+      opacity: 0.45;
+      transform: translateY(0) scale(1);
+    }
+
+    .project-story.is-focused {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .project-story.is-focused::before {
+      background: linear-gradient(180deg, var(--accent), var(--accent-bright));
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .project-number {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+    }
+
+    .project-title {
+      font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 30px;
+      max-width: 880px;
+    }
+
+    .project-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      margin-bottom: 28px;
+    }
+
+    .story-col {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .project-story.is-revealed .story-col,
+    .project-story.is-focused .story-col {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-story.is-revealed .story-col:nth-child(2),
+    .project-story.is-focused .story-col:nth-child(2) {
+      transition-delay: 0.12s;
+    }
+
+    .project-story.is-revealed .story-col:nth-child(3),
+    .project-story.is-focused .story-col:nth-child(3) {
+      transition-delay: 0.24s;
+    }
+
+    .story-col {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--divider);
+    }
+
+    .story-col:nth-child(1) {
+      border-bottom-color: var(--col-problem-line);
+    }
+
+    .story-col:nth-child(2) {
+      border-bottom-color: var(--col-solution-line);
+    }
+
+    .story-col:nth-child(3) {
+      border-bottom-color: var(--col-impact-line);
+    }
+
+    .story-col h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .story-col:nth-child(1) h4 {
+      color: var(--col-problem-text);
+    }
+
+    .story-col:nth-child(2) h4 {
+      color: var(--col-solution-text);
+    }
+
+    .story-col:nth-child(3) h4 {
+      color: var(--col-impact-text);
+    }
+
+    .story-col p {
+      font-size: 0.96rem;
+      color: var(--story-body-text);
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    .flow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .flow-pill {
+      padding: 6px 13px;
+      border-radius: 8px;
+    }
+
+    .flow-before {
+      background: var(--badge-before-bg);
+      color: var(--badge-before-text);
+    }
+
+    .flow-after {
+      background: var(--badge-after-bg);
+      color: var(--badge-after-text);
+    }
+
+    .flow-arrow {
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+
+
+    /* Scroll Reveal genérico */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sobre Editorial */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 56px;
+      padding-top: 8px;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      font-size: 1.03rem;
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-block h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+    }
+
+    /* Rodapé Editorial */
+    footer {
+      padding: 40px 0 112px;
+    }
+
+    .footer-inner {
+      padding-top: 32px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-text {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-links .btn {
+      padding: 8px 15px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    /* Acessibilidade: redução de movimento */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .project-story,
+      .story-col,
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .glass-object {
+        animation: none !important;
+      }
+    }
+
+    /* Responsivo */
+    @media (max-width: 1024px) {
+      .floating-icons {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero-wrapper {
+        padding: 56px 0 32px;
+      }
+
+      .hero-stage {
+        min-height: auto;
+        padding: 20px 0 32px;
+      }
+
+      .metrics-row,
+      .project-columns,
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .metric-item {
+        text-align: left;
+      }
+
+      .project-story {
+        padding: 42px 0 42px 18px;
+      }
+
+      .project-story::before {
+        top: 42px;
+        bottom: 42px;
+      }
+
+      .navbar {
+        gap: 12px;
+        padding: 7px 12px 7px 16px;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 0.84rem;
+      }
+
+      .theme-toggle span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Definições de gradiente de vidro compartilhadas pelos ícones SVG -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color: var(--icon-fill-1);" />
+        <stop offset="100%" style="stop-color: var(--icon-fill-2);" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div id="orb1" class="orb orb-1"></div>
+    <div id="orb2" class="orb orb-2"></div>
+    <div id="orb3" class="orb orb-3"></div>
+  </div>
+
+  <!-- Navbar compacta, centralizada e mais transparente -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <div class="nav-controls">
+        <div class="font-controls" role="group" aria-label="Ajustar tamanho da fonte">
+          <button id="fontDecrease" class="font-btn" type="button" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">A-</button>
+          <button id="fontIncrease" class="font-btn" type="button" aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">A+</button>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+          <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeLabel">Escuro</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main id="conteudo-principal">
+    <!-- Hero com Graph View 2D Flat (estilo Obsidian) + Ícones de Vidro Soltos -->
+    <section class="hero-wrapper" aria-label="Apresentação">
+      <canvas id="heroGraph" aria-hidden="true"></canvas>
+
+      <div class="container">
+        <div class="hero-stage">
+          <!-- Objetos/ícones feitos em vidro flutuando diretamente no espaço (sem card) -->
+          <div class="floating-icons" aria-hidden="true">
+            <!-- 1. Formulário / Documento em vidro -->
+            <div class="glass-object fi-1">
+              <svg viewBox="0 0 64 64">
+                <path d="M14 8h24l12 12v36a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"
+                      fill="url(#glassGrad)" stroke="var(--icon-stroke)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M38 8v12h12" fill="none" stroke="var(--icon-stroke)" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="18" y1="28" x2="42" y2="28" stroke="var(--icon-stroke)" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="18" y1="37" x2="42" y2="37" stroke="var(--icon-stroke)" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="18" y1="46" x2="32" y2="46" stroke="var(--icon-stroke)" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M15 11h20" stroke="var(--icon-highlight)" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- 2. Planilha / Tabela em vidro -->
+            <div class="glass-object sm fi-2">
+              <svg viewBox="0 0 64 64">
+                <rect x="8" y="10" width="48" height="44" rx="8"
+                      fill="url(#glassGrad)" stroke="var(--icon-stroke)" stroke-width="2"/>
+                <line x1="8" y1="24" x2="56" y2="24" stroke="var(--icon-stroke)" stroke-width="2"/>
+                <line x1="25" y1="24" x2="25" y2="54" stroke="var(--icon-stroke)" stroke-width="2"/>
+                <line x1="41" y1="24" x2="41" y2="54" stroke="var(--icon-stroke)" stroke-width="2"/>
+                <line x1="8" y1="39" x2="56" y2="39" stroke="var(--icon-stroke)" stroke-width="1.6" stroke-opacity="0.6"/>
+                <path d="M14 14h36" stroke="var(--icon-highlight)" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- 3. Código / Terminal em vidro -->
+            <div class="glass-object fi-3">
+              <svg viewBox="0 0 64 64">
+                <rect x="6" y="12" width="52" height="40" rx="9"
+                      fill="url(#glassGrad)" stroke="var(--icon-stroke)" stroke-width="2"/>
+                <polyline points="24 25 16 32 24 39" fill="none" stroke="var(--icon-stroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="40 25 48 32 40 39" fill="none" stroke="var(--icon-stroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="35" y1="23" x2="29" y2="41" stroke="var(--icon-stroke)" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M13 16h38" stroke="var(--icon-highlight)" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- 4. Raio / Automação em vidro -->
+            <div class="glass-object fi-4">
+              <svg viewBox="0 0 64 64">
+                <polygon points="36 6 14 36 31 36 28 58 50 28 33 28 36 6"
+                         fill="url(#glassGrad)" stroke="var(--icon-stroke)" stroke-width="2.2" stroke-linejoin="round"/>
+                <line x1="33" y1="13" x2="21" y2="31" stroke="var(--icon-highlight)" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- 5. Envelope / E-mail em vidro -->
+            <div class="glass-object sm fi-5">
+              <svg viewBox="0 0 64 64">
+                <rect x="7" y="14" width="50" height="36" rx="8"
+                      fill="url(#glassGrad)" stroke="var(--icon-stroke)" stroke-width="2"/>
+                <polyline points="10 18 32 35 54 18" fill="none" stroke="var(--icon-stroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 17h36" stroke="var(--icon-highlight)" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- 6. Avião de Papel / Envio em vidro -->
+            <div class="glass-object fi-6">
+              <svg viewBox="0 0 64 64">
+                <polygon points="56 10 8 28 28 36 36 56 56 10"
+                         fill="url(#glassGrad)" stroke="var(--icon-stroke)" stroke-width="2.2" stroke-linejoin="round"/>
+                <line x1="56" y1="10" x2="28" y2="36" stroke="var(--icon-stroke)" stroke-width="2"/>
+                <line x1="48" y1="15" x2="18" y2="27" stroke="var(--icon-highlight)" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Texto Centralizado -->
+          <div class="hero-content">
+            <div class="hero-pill">Análise e Desenvolvimento de Sistemas • Automação</div>
+            <h1>Natanael Flores Martins</h1>
+            <p class="hero-role">
+              Assistente Administrativo Pleno em Desenvolvimento Comercial nos <strong>Supermercados Guanabara S.A.</strong>
+            </p>
+            <div class="hero-actions">
+              <a href="#projetos" class="btn btn-primary">Ver Soluções Entregues</a>
+              <a href="https://www.linkedin.com/in/natanael-f-martins-b8aa31272/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+              <!-- Substitua pelo link do seu GitHub -->
+              <a href="https://github.com/SEU-USUARIO" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-row reveal" aria-label="Principais resultados">
+          <div class="metric-item">
+            <div class="metric-value">+10.000</div>
+            <div class="metric-label">Itens ativados via automação RPA em abertura de loja</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">+1 semana</div>
+            <div class="metric-label">De operação manual economizada em etapa crítica de Mix</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">4 áreas</div>
+            <div class="metric-label">Impactadas: Comercial, Supply, Contabilidade e Operações</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projetos (Scrollytelling) -->
+    <section id="projetos" class="section container" aria-labelledby="titulo-projetos">
+      <div class="section-header reveal">
+        <div class="section-kicker">Portfólio Cronológico</div>
+        <h2 id="titulo-projetos" class="section-title">Soluções desenvolvidas na prática</h2>
+        <p class="section-subtitle">
+          Projetos criados para resolver demandas reais do dia a dia corporativo, substituindo fluxos manuais lentos por rotinas rápidas e padronizadas.
+        </p>
+      </div>
+
+      <div class="projects-editorial">
+        <!-- Projeto 01 -->
+        <article class="project-story">
+          <div class="project-meta">
+            <span class="project-number">01 / PYTHON RPA</span>
+            <div class="tags" aria-label="Tecnologias utilizadas">
+              <span class="tag">Python</span>
+              <span class="tag">Automação RPA</span>
+              <span class="tag">ERP / Varejo</span>
+              <span class="tag">Supply Chain</span>
+            </div>
+          </div>
+          <h3 class="project-title">Automação RPA para Ativação de Mix em Massa (Abertura de Lojas)</h3>
+
+          <div class="project-columns">
+            <div class="story-col">
+              <h4>O Problema</h4>
+              <p>
+                Na inauguração de novas lojas, mais de 10.000 produtos precisavam ser ativados individualmente no ERP por falta de uma função nativa de ativação em massa, criando um gargalo operacional enorme.
+              </p>
+            </div>
+            <div class="story-col">
+              <h4>A Solução</h4>
+              <p>
+                Desenvolvi do zero uma aplicação em Python que simula a interação humana no computador, executando o passo a passo de ativação automaticamente. O robô foi expandido também para apoiar o Supply no cadastro de estoques mínimos e máximos.
+              </p>
+            </div>
+            <div class="story-col">
+              <h4>O Impacto</h4>
+              <p>
+                Executado simultaneamente em mais de 3 máquinas, reduziu o tempo total do processo em mais de uma semana, eliminando trabalho repetitivo e erros humanos de digitação.
+              </p>
+            </div>
+          </div>
+          <div class="flow-strip">
+            <span class="flow-pill flow-before">Antes: +10.000 ativações manuais item a item</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill flow-after">Depois: Execução paralela em 3+ máquinas (+1 semana economizada)</span>
+          </div>
+        </article>
+
+        <!-- Projeto 02 -->
+        <article class="project-story">
+          <div class="project-meta">
+            <span class="project-number">02 / APLICAÇÃO WEB</span>
+            <div class="tags" aria-label="Tecnologias utilizadas">
+              <span class="tag">Google Apps Script</span>
+              <span class="tag">HTML / CSS / JS</span>
+              <span class="tag">Google Sheets</span>
+              <span class="tag">Geração de PDF</span>
+            </div>
+          </div>
+          <h3 class="project-title">Sistema Web de Autorizações Comerciais</h3>
+
+          <div class="project-columns">
+            <div class="story-col">
+              <h4>O Problema</h4>
+              <p>
+                O preenchimento de autorizações comerciais (degustações, abordagens, expositores) era feito manualmente em documentos estáticos, gerando retrabalho, divergência de padrões e lentidão no envio.
+              </p>
+            </div>
+            <div class="story-col">
+              <h4>A Solução</h4>
+              <p>
+                Criação de uma aplicação web interna com busca automática de fornecedores e produtos (PLU) via base em planilhas, preenchimento ágil de períodos por loja, geração de PDF padronizado e disparo automático por e-mail.
+              </p>
+            </div>
+            <div class="story-col">
+              <h4>O Impacto</h4>
+              <p>
+                Padronização total dos documentos enviados à secretaria comercial, redução drástica no tempo de emissão pelos assistentes e diminuição de erros de cadastro.
+              </p>
+            </div>
+          </div>
+          <div class="flow-strip">
+            <span class="flow-pill flow-before">Antes: Documento manual + anexo e e-mail manual</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill flow-after">Depois: Formulário web com consulta automática, PDF e envio em 1 clique</span>
+          </div>
+        </article>
+
+        <!-- Projeto 03 -->
+        <article class="project-story">
+          <div class="project-meta">
+            <span class="project-number">03 / RELATÓRIO CONTÁBIL</span>
+            <div class="tags" aria-label="Tecnologias utilizadas">
+              <span class="tag">Google Apps Script</span>
+              <span class="tag">Google Sheets</span>
+              <span class="tag">Automação de E-mail</span>
+            </div>
+          </div>
+          <h3 class="project-title">Automação de Relatório Contábil Quinzenal (Vale Gás)</h3>
+
+          <div class="project-columns">
+            <div class="story-col">
+              <h4>O Problema</h4>
+              <p>
+                A cada quinzena, era necessário tratar manualmente a base de dados, filtrar lançamentos específicos de vale gás, consolidar valores por loja e montar o envio para a contabilidade.
+              </p>
+            </div>
+            <div class="story-col">
+              <h4>A Solução</h4>
+              <p>
+                Integração com Google Apps Script e planilhas para estruturar a base, filtrar e ordenar os registros automaticamente, preencher o resumo do período e disparar o relatório formatado em anexo por e-mail.
+              </p>
+            </div>
+            <div class="story-col">
+              <h4>O Impacto</h4>
+              <p>
+                Eliminação completa do trabalho manual recorrente, garantindo pontualidade, consistência nos dados enviados à contabilidade e zero risco de esquecimento no fechamento quinzenal.
+              </p>
+            </div>
+          </div>
+          <div class="flow-strip">
+            <span class="flow-pill flow-before">Antes: Tratamento manual do relatório e envio quinzenal</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill flow-after">Depois: Processamento e disparo automático para a contabilidade</span>
+          </div>
+        </article>
+
+        <!-- Projeto 04 -->
+        <article class="project-story">
+          <div class="project-meta">
+            <span class="project-number">04 / INDICADORES &amp; METAS</span>
+            <div class="tags" aria-label="Tecnologias utilizadas">
+              <span class="tag">Google Apps Script</span>
+              <span class="tag">Google Sheets</span>
+              <span class="tag">Indicadores &amp; Metas</span>
+            </div>
+          </div>
+          <h3 class="project-title">Automação de Apuração e Envio de Premiações de Promotores</h3>
+
+          <div class="project-columns">
+            <div class="story-col">
+              <h4>O Problema</h4>
+              <p>
+                O fechamento mensal de premiações exigia cruzar metas e resultados manualmente e comunicar cada informação por e-mail, consumindo horas da equipe todo mês.
+              </p>
+            </div>
+            <div class="story-col">
+              <h4>A Solução</h4>
+              <p>
+                Aplicação em Apps Script integrada às planilhas de fechamento que consolida o resumo automaticamente, destaca metas atingidas e dispara o relatório formatado por e-mail em poucos segundos.
+              </p>
+            </div>
+            <div class="story-col">
+              <h4>O Impacto</h4>
+              <p>
+                Comunicação rápida, transparente e padronizada de metas e resultados no período, transformando uma rotina demorada em uma ação instantânea.
+              </p>
+            </div>
+          </div>
+          <div class="flow-strip">
+            <span class="flow-pill flow-before">Antes: Cruzamento manual de metas e e-mails individuais</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill flow-after">Depois: Resumo consolidado e envio automático em segundos</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="section container reveal" aria-labelledby="titulo-sobre">
+      <div class="section-header">
+        <div class="section-kicker">Um pouco sobre mim</div>
+        <h2 id="titulo-sobre" class="section-title">Quem está por trás disso</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Sou <strong>Assistente Administrativo Pleno</strong> no setor de <strong>Desenvolvimento Comercial</strong> dos <strong>Supermercados Guanabara S.A.</strong> e estudo <strong>Análise e Desenvolvimento de Sistemas</strong>.
+          </p>
+          <p>
+            Estou sempre de olho em melhorias que realmente façam sentido e sejam viáveis no dia a dia. Gosto muito de resolver problemas pontuais (daqueles que parecem pequenos, mas travam ou atrasam o processo inteiro).
+          </p>
+          <p>
+            E nada disso acontece sozinho: prezo muito pelo trabalho em equipe. Ouvir quem está na ponta usando o processo, testar junto e ajustar até ficar redondo é o que faz uma solução funcionar de verdade.
+          </p>
+        </div>
+
+        <div class="skills-block">
+          <h3>Competências &amp; Ferramentas</h3>
+          <div class="skills-list">
+            <span class="skill-chip">Automação de Processos (RPA)</span>
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">Google Apps Script</span>
+            <span class="skill-chip">Google Sheets &amp; Excel</span>
+            <span class="skill-chip">HTML, CSS &amp; JavaScript</span>
+            <span class="skill-chip">Análise e Desenv. de Sistemas</span>
+            <span class="skill-chip">Desenvolvimento Comercial</span>
+            <span class="skill-chip">Integração com IA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer id="contato" class="container reveal">
+    <div class="footer-inner">
+      <div class="footer-text">
+        <strong>Natanael Flores Martins</strong> • Portfólio de Projetos &amp; Automações
+      </div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/natanael-f-martins-b8aa31272/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+        <a href="https://github.com/SEU-USUARIO" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+        <a href="mailto:seu-email@exemplo.com" class="btn btn-primary">Entrar em Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+
+      // 1. Tema padrão SEMPRE Claro ao abrir
+      const toggleBtn = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const themeIcon = document.getElementById('themeIcon');
+
+      const SUN_ICON = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      const MOON_ICON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        toggleBtn.setAttribute('aria-pressed', String(isDark));
+        themeLabel.textContent = isDark ? 'Claro' : 'Escuro';
+        themeIcon.innerHTML = isDark ? SUN_ICON : MOON_ICON;
+      }
+
+      applyTheme('light');
+
+      toggleBtn.addEventListener('click', function () {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      // 2. Controle de tamanho de fonte (A- / A+)
+      const fontDecrease = document.getElementById('fontDecrease');
+      const fontIncrease = document.getElementById('fontIncrease');
+      const MIN_FONT = 87.5;
+      const MAX_FONT = 125;
+      const STEP_FONT = 12.5;
+
+      function applyFontSize(size) {
+        const clamped = Math.min(MAX_FONT, Math.max(MIN_FONT, size));
+        root.style.fontSize = clamped + '%';
+        localStorage.setItem('portfolio-font-size', String(clamped));
+        fontDecrease.disabled = clamped <= MIN_FONT;
+        fontIncrease.disabled = clamped >= MAX_FONT;
+      }
+
+      const savedFont = parseFloat(localStorage.getItem('portfolio-font-size'));
+      applyFontSize(!isNaN(savedFont) ? savedFont : 100);
+
+      fontDecrease.addEventListener('click', function () {
+        applyFontSize((parseFloat(root.style.fontSize) || 100) - STEP_FONT);
+      });
+
+      fontIncrease.addEventListener('click', function () {
+        applyFontSize((parseFloat(root.style.fontSize) || 100) + STEP_FONT);
+      });
+
+      // 3. Graph View 2D Flat (estilo Obsidian visto de cima)
+      // Notas cinzas soltas + pequenos clusters/constelações de notas verdes conectadas por linhas retas 2D
+      const canvas = document.getElementById('heroGraph');
+      const ctx = canvas.getContext('2d');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0;
+      let orphanNotes = [];
+      let greenClusters = [];
+
+      function initGraph() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Notas soltas (cinza flat) bem minimalistas e leves
+        const orphanCount = Math.max(22, Math.floor((width * height) / 28000));
+        orphanNotes = Array.from({ length: orphanCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.8 + Math.random() * 1.1,
+          vx: (Math.random() - 0.5) * 0.10,
+          vy: (Math.random() - 0.5) * 0.10
+        }));
+
+        // Apenas 4 clusters verdes discretos nas bordas (fora da área de texto e métricas)
+        const clusterAnchors = [
+          { cx: 0.08, cy: 0.20, count: 3 },
+          { cx: 0.91, cy: 0.18, count: 3 },
+          { cx: 0.09, cy: 0.68, count: 3 },
+          { cx: 0.90, cy: 0.66, count: 3 }
+        ];
+
+        greenClusters = clusterAnchors.map((anchor) => {
+          const baseX = anchor.cx * width;
+          const baseY = anchor.cy * height;
+          const nodes = [];
+          const edges = [];
+
+          // Nó central (hub) do cluster
+          nodes.push({
+            x: baseX,
+            y: baseY,
+            r: 4.2,
+            vx: (Math.random() - 0.5) * 0.16,
+            vy: (Math.random() - 0.5) * 0.16,
+            homeX: baseX,
+            homeY: baseY
+          });
+
+          // Nós conectados ao hub
+          for (let i = 1; i < anchor.count; i++) {
+            const angle = (Math.PI * 2 * i) / (anchor.count - 1) + Math.random() * 0.7;
+            const dist = 38 + Math.random() * 48;
+            const nx = baseX + Math.cos(angle) * dist;
+            const ny = baseY + Math.sin(angle) * dist;
+            nodes.push({
+              x: nx,
+              y: ny,
+              r: 3.1,
+              vx: (Math.random() - 0.5) * 0.16,
+              vy: (Math.random() - 0.5) * 0.16,
+              homeX: nx,
+              homeY: ny
+            });
+            edges.push([0, i]);
+            if (i > 1 && Math.random() > 0.45) {
+              edges.push([i - 1, i]);
+            }
+          }
+          return { nodes, edges };
+        });
+      }
+
+      function drawGraph() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = root.getAttribute('data-theme') === 'dark';
+
+        const grayFill = isDark ? 'rgba(148, 163, 184, 0.22)' : 'rgba(100, 116, 139, 0.24)';
+        const greenLine = isDark ? 'rgba(45, 212, 191, 0.34)' : 'rgba(15, 118, 110, 0.30)';
+        const greenFill = isDark ? '#2dd4bf' : '#0f766e';
+
+        // 1. Notas soltas (cinza flat 2D)
+        ctx.fillStyle = grayFill;
+        for (const n of orphanNotes) {
+          if (!prefersReducedMotion) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+          }
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Clusters verdes conectados (2D flat, sem halo/brilho)
+        for (const cluster of greenClusters) {
+          if (!prefersReducedMotion) {
+            for (const node of cluster.nodes) {
+              node.x += node.vx;
+              node.y += node.vy;
+              // Mantém cada nó orbitando suavemente perto da sua posição original
+              if (Math.abs(node.x - node.homeX) > 14) node.vx *= -1;
+              if (Math.abs(node.y - node.homeY) > 14) node.vy *= -1;
+            }
+          }
+
+          // Arestas (linhas verdes retas 2D)
+          ctx.strokeStyle = greenLine;
+          ctx.lineWidth = 1.25;
+          for (const [i, j] of cluster.edges) {
+            const a = cluster.nodes[i];
+            const b = cluster.nodes[j];
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+
+          // Nós verdes sólidos 2D
+          ctx.fillStyle = greenFill;
+          for (const node of cluster.nodes) {
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(drawGraph);
+        }
+      }
+
+      initGraph();
+      drawGraph();
+      window.addEventListener('resize', () => {
+        initGraph();
+        if (prefersReducedMotion) drawGraph();
+      });
+
+      // 4. Scrollytelling: Reveal + Foco Progressivo nos Projetos
+      const revealEls = document.querySelectorAll('.reveal');
+      const storyEls = document.querySelectorAll('.project-story');
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+
+        const focusObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed', 'is-focused');
+            } else {
+              entry.target.classList.remove('is-focused');
+            }
+          });
+        }, { rootMargin: '-15% 0px -20% 0px', threshold: 0.12 });
+
+        storyEls.forEach(function (el) { focusObserver.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        storyEls.forEach(function (el) { el.classList.add('is-revealed', 'is-focused'); });
+      }
+
+      // 5. Barra de progresso + Parallax sutil no fundo
+      const progressBar = document.getElementById('scrollProgress');
+      const orb1 = document.getElementById('orb1');
+      const orb2 = document.getElementById('orb2');
+      const orb3 = document.getElementById('orb3');
+
+      function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = pct + '%';
+
+        if (!prefersReducedMotion) {
+          orb1.style.transform = 'translate3d(0, ' + (scrollTop * 0.08) + 'px, 0)';
+          orb2.style.transform = 'translate3d(0, ' + (scrollTop * -0.06) + 'px, 0)';
+          orb3.style.transform = 'translate3d(0, ' + (scrollTop * 0.05) + 'px, 0)';
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
